@@ -23,17 +23,21 @@
       {% if messages %}
         <div class="alerts">
         {% for category, msg in messages %}
-          <div class="alert {{ category }}">{{ msg }}</div>
+          <div role="status" class="alert {{ category }}">{{ msg }}</div>
         {% endfor %}
         </div>
       {% endif %}
     {% endwith %}
 
     <form method="post" action="{{ url_for('create_meeting') }}" id="createForm">
-      <input name="title" placeholder="Meeting title" required />
-      <input name="date" placeholder="Date (YYYY-MM-DD)" required />
-      <input name="start_time" placeholder="Start time (HH:MM:SS)" required />
-      <input name="duration" placeholder="Duration (minutes)" required />
+      <label for="meeting-title">Meeting title</label>
+      <input id="meeting-title" name="title" placeholder="Meeting title" required />
+      <label for="meeting-date">Meeting date</label>
+      <input id="meeting-date" name="date" type="date" required />
+      <label for="meeting-time">Start time (local time)</label>
+      <input id="meeting-time" name="start_time" type="time" step="1" required />
+      <label for="meeting-duration">Duration (minutes)</label>
+      <input id="meeting-duration" name="duration" type="number" min="1" step="1" inputmode="numeric" required />
       <button type="submit">Create</button>
     </form>
 
